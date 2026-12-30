@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 三根柱状条：象征余额变化曲线 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,54h8v14h-8z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M50,44h8v24h-8z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M64,32h8v36h-8z" />
+    <path
+        android:fillColor="#FFB8C4FF"
+        android:pathData="M34,48L48,39L58,44L74,29L76,32L59,48L49,43L36,51z" />
+</vector>
