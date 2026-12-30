@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -26,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -47,12 +49,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.haku64.dsbalance.BuildConfig
 import io.github.haku64.dsbalance.R
 import io.github.haku64.dsbalance.ui.appViewModel
-import io.github.haku64.dsbalance.ui.components.SelectableChip
+import io.github.haku64.dsbalance.ui.update.UpdateViewModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    updateViewModel: UpdateViewModel,
     onManageKeys: () -> Unit,
     onPrivacy: () -> Unit,
     onDisclaimer: () -> Unit,
@@ -60,6 +63,7 @@ fun SettingsScreen(
 ) {
     val viewModel: SettingsViewModel = appViewModel { SettingsViewModel(it.balanceRepository) }
     val keys by viewModel.keys.collectAsStateWithLifecycle()
+    val updateState by updateViewModel.uiState.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -108,6 +112,40 @@ fun SettingsScreen(
 
             SectionLabel("关于")
             SettingsGroup {
+                SettingsItem(
+                    iconRes = R.drawable.ic_refresh,
+                    title = "检查更新",
+                    subtitle = if (updateState.checking) {
+                        "正在检查…"
+                    } else {
+                        "当前版本 ${BuildConfig.VERSION_NAME} · 检查是否有新版本"
+                    },
+                    onClick = { updateViewModel.checkManually() },
+                    trailing = if (updateState.checking) {
+                        {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                )
+                HorizontalDivider(modifier = Modifier.padding(start = 52.dp))
+                SettingsItem(
+                    iconRes = R.drawable.ic_autorenew,
+                    title = "自动检查更新",
+                    subtitle = "启动时每日最多检查一次，仅请求 GitHub API",
+                    onClick = { updateViewModel.setAutoCheckEnabled(!updateState.autoCheckEnabled) },
+                    trailing = {
+                        Switch(
+                            checked = updateState.autoCheckEnabled,
+                            onCheckedChange = { updateViewModel.setAutoCheckEnabled(it) },
+                        )
+                    },
+                )
+                HorizontalDivider(modifier = Modifier.padding(start = 52.dp))
                 SettingsItem(
                     iconRes = R.drawable.ic_info,
                     title = "隐私说明",
@@ -202,6 +240,7 @@ private fun SettingsItem(
     title: String,
     subtitle: String,
     onClick: () -> Unit,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier
@@ -226,10 +265,14 @@ private fun SettingsItem(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Icon(
-            painter = painterResource(R.drawable.ic_chevron_right),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.outline,
-        )
+        if (trailing != null) {
+            trailing()
+        } else {
+            Icon(
+                painter = painterResource(R.drawable.ic_chevron_right),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.outline,
+            )
+        }
     }
 }

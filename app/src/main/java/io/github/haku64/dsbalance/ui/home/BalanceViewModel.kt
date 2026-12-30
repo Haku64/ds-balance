@@ -92,7 +92,13 @@ class BalanceViewModel(private val repo: BalanceRepository) : ViewModel() {
                 errorMessage = if (keyChanged) null else state.errorMessage,
             )
         }
-        if (keyChanged) lastAutoRefreshAt = 0L
+        if (keyChanged) {
+            lastAutoRefreshAt = 0L
+            // 冷启动时 onAppForeground 可能早于数据加载完成，这里补一次按 60 秒节流的自动刷新
+            if (active != null && (overview == null || System.currentTimeMillis() - overview.fetchedAt >= AUTO_REFRESH_INTERVAL_MS)) {
+                refreshFor(active.id)
+            }
+        }
     }
 
     /** 回到前台时调用：有缓存且距上次查询不足 60 秒则跳过，避免频繁请求。 */

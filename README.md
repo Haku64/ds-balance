@@ -8,7 +8,7 @@
 
 ## 下载
 
-前往 [Releases](https://github.com/Haku64/ds-balance/releases/latest) 下载已签名的 Release APK（`DSBalance-v1.0.0.apk`，约 2.0 MB，Android 8.0+）及第三方声明附件；也可以按下方“构建与测试”从源码自行构建。
+前往 [Releases](https://github.com/Haku64/ds-balance/releases/latest) 下载已签名的 Release APK（如 `DSBalance-v1.1.0.apk`，约 2.1 MB，Android 8.0+）及第三方声明附件；也可以按下方“构建与测试”从源码自行构建。
 
 > 首次从 Debug 版切换到 Release 版需要先卸载 Debug 版（签名不同），卸载会清除本机保存的 Key 与历史记录，重新添加即可。
 
@@ -19,6 +19,9 @@
 - **多 Key 管理**：先验证再保存、切换、重命名、删除（级联删除该 Key 的全部历史快照）
 - **刷新**：进入 App 自动刷新（60 秒内不重复请求）+ 下拉刷新 + 顶部刷新按钮
 - **本地优先**：断网时仍可查看上次余额与历史曲线，并提示错误原因
+- **检查更新**：设置 → 关于 → 检查更新（手动）；启动时每日最多静默检查一次，发现新版本弹窗展示更新说明并可跳转下载，支持“忽略此版本”与关闭自动检查
+- **流畅转场**：子页面使用 Material 3 Shared Axis X（前进/返回反向滑移 + 淡入淡出，无缩放）；底部标签切换复刻 LibChecker 的 90ms 离场 + 160ms 入场、20dp 方向性淡出/淡入动画
+- **应用图标**：自适应图标（品牌蓝渐变 + 圆角柱状条 + 趋势线），Android 13+ 提供 `monochrome` 单色层，开启“主题图标”的启动器会按系统主题色着色
 - **安全**：API Key 使用 Android Keystore 的 AES-256-GCM 加密后存入 Room，密文与记录 id 通过 AAD 绑定；界面脱敏、日志不输出 Key、关闭系统备份
 - **开源合规**：应用内“设置 → 关于 → 开源许可”可离线查看全部第三方组件及许可证；根目录提供 `LICENSE`、`NOTICE`、`THIRD-PARTY-NOTICES.md`
 
@@ -127,6 +130,7 @@ app/src/main/java/io/github/haku64/dsbalance/
    ├─ home/                               # 余额首页、余额卡、趋势卡、Canvas 折线图
    ├─ keys/                               # Key 管理、添加 Key
    ├─ settings/                           # 设置、隐私说明、非官方声明、开源许可
+   ├─ update/                             # 检查更新 ViewModel 与弹窗
    ├─ components/                         # 通用组件
    ├─ format/                             # 金额与时间格式化
    └─ theme/                              # Material 3 主题
@@ -137,6 +141,7 @@ app/src/main/java/io/github/haku64/dsbalance/
 - 不收集、不上传任何个人数据；不集成统计、广告或第三方 SDK；无需注册登录。
 - API Key 仅保存在本机应用私有存储，使用 Android Keystore 中不可导出的 AES-256-GCM 密钥加密，AAD 绑定 Key 记录 id；界面只显示后四位。
 - 仅申请 `INTERNET` 权限；`usesCleartextTraffic=false`，仅通过 HTTPS 直连 `api.deepseek.com`。
+- 检查更新时仅请求 GitHub 公开 API（`api.github.com`）获取本项目的 Release 信息，不携带 API Key、账号或设备标识。
 - `allowBackup=false` 且排除云备份/设备迁移，Key 密文不会被带出本机。
 - Debug 构建仅记录请求方法与状态码，`Authorization` 头被脱敏；Release 关闭网络日志。
 - 提醒：API Key 是账户级凭证，设备被 root 或植入恶意软件时本地方案无法完全防护，请妥善保管。

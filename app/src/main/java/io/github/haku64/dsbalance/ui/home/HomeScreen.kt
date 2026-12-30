@@ -28,6 +28,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +59,10 @@ fun HomeScreen(
     var menuExpanded by remember { mutableStateOf(false) }
 
     LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        viewModel.onAppForeground()
+    }
+    // 底部标签在同一个返回栈条目内切换，重新进入组合时也按节流规则刷新一次
+    LaunchedEffect(Unit) {
         viewModel.onAppForeground()
     }
 

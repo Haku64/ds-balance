@@ -79,3 +79,9 @@ fun formatRelativeTime(epochMs: Long, now: Long = System.currentTimeMillis()): S
 }
 
 fun formatPointTime(epochMs: Long): String = formatShortDate(epochMs) + " " + formatTime(epochMs)
+
+fun formatFileSize(bytes: Long): String = when {
+    bytes >= 1024L * 1024L -> String.format(Locale.US, "%.2f MB", bytes / (1024.0 * 1024.0))
+    bytes >= 1024L -> String.format(Locale.US, "%.1f KB", bytes / 1024.0)
+    else -> "$bytes B"
+}
