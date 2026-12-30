@@ -6,6 +6,12 @@
 
 > **非官方声明**：DS Balance 是第三方开源项目，与 DeepSeek 官方及其关联公司没有任何关联、合作或背书关系。“DeepSeek” 名称及相关商标归其权利人所有，本应用不使用官方 Logo。详见 [NOTICE](NOTICE) 与应用内“非官方声明”。
 
+## 下载
+
+前往 [Releases](https://github.com/Haku64/ds-balance/releases/latest) 下载已签名的 Release APK（`DSBalance-v1.0.0.apk`，约 2.0 MB，Android 8.0+）及第三方声明附件；也可以按下方“构建与测试”从源码自行构建。
+
+> 首次从 Debug 版切换到 Release 版需要先卸载 Debug 版（签名不同），卸载会清除本机保存的 Key 与历史记录，重新添加即可。
+
 ## 功能
 
 - **余额概览**：可用状态、总余额、赠金余额、充值余额、币种、更新时间
