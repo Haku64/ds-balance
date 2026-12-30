@@ -71,11 +71,30 @@ Authorization: Bearer <你的 API Key>
 # 真机仪器测试（Android Keystore 加解密往返、AAD 绑定、随机 IV）
 ./gradlew :app:connectedDebugAndroidTest
 
-# Release APK（R8 + 资源收缩，未签名；发布时使用自己的签名配置）
+# Release APK（R8 + 资源收缩；存在 keystore.properties 时自动签名，否则输出 unsigned）
 ./gradlew :app:assembleRelease
 ```
 
-APK 输出位置：`app/build/outputs/apk/debug/app-debug.apk`。
+APK 输出位置：`app/build/outputs/apk/debug/app-debug.apk`、`app/build/outputs/apk/release/app-release.apk`（未配置签名时为 `app-release-unsigned.apk`）。
+
+### 发布签名
+
+签名文件与密码**不入库**。在仓库根目录创建 `keystore.properties`（已在 `.gitignore` 中）：
+
+```properties
+storeFile=/absolute/path/to/ds-balance-release.jks
+storePassword=your-store-password
+keyAlias=dsbalance
+keyPassword=your-key-password
+```
+
+```bash
+keytool -genkeypair -v -keystore ds-balance-release.jks -storetype PKCS12 \
+  -alias dsbalance -keyalg RSA -keysize 4096 -validity 10000
+./gradlew :app:assembleRelease
+```
+
+请离线备份 keystore 和密码；丢失后将无法用同一签名更新已安装的应用。
 
 ### 更新第三方声明
 
