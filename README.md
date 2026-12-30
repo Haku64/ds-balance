@@ -8,7 +8,7 @@
 
 ## 下载
 
-前往 [Releases](https://github.com/Haku64/ds-balance/releases/latest) 下载已签名的 Release APK（如 `DSBalance-v1.1.0.apk`，约 2.1 MB，Android 8.0+）及第三方声明附件；也可以按下方“构建与测试”从源码自行构建。
+前往 [Releases](https://github.com/Haku64/ds-balance/releases/latest) 下载已签名的 Release APK（如 `DSBalance-v1.1.1.apk`，约 2.1 MB，Android 8.0+）及第三方声明附件；也可以按下方“构建与测试”从源码自行构建。
 
 > 首次从 Debug 版切换到 Release 版需要先卸载 Debug 版（签名不同），卸载会清除本机保存的 Key 与历史记录，重新添加即可。
 

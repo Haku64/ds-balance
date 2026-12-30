@@ -9,8 +9,8 @@ plugins {
     alias(libs.plugins.aboutlibraries)
 }
 
-val appVersionName = "1.1.0"
-val appVersionCode = 2
+val appVersionName = "1.1.1"
+val appVersionCode = 3
 val gitCommit: String = runCatching {
     providers.exec {
         commandLine("git", "rev-parse", "--short", "HEAD")
