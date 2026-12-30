@@ -100,6 +100,10 @@ fun DSBalanceRoot() {
         exitTransition = { sharedAxisExit() },
         popEnterTransition = { sharedAxisPopEnter() },
         popExitTransition = { sharedAxisPopExit() },
+        // 系统返回手势（预测性返回）走的是独立的 predictive 转场参数，
+        // 不设置的话会退回 navigation-compose 默认的 scaleOut(0.7) + fadeIn，和左上角返回按钮表现不一致。
+        predictivePopEnterTransition = { sharedAxisPopEnter() },
+        predictivePopExitTransition = { sharedAxisPopExit() },
     ) {
         composable(Routes.TABS) {
             TabsScreen(
