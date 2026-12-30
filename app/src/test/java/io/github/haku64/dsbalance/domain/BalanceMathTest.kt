@@ -121,4 +121,15 @@ class BalanceMathTest {
         assertEquals("2 小时前", formatRelativeTime(now - 2 * 3_600_000L, now))
         assertEquals("3 天前", formatRelativeTime(now - 3 * 86_400_000L, now))
     }
+
+    @Test
+    fun releaseNotes_areConvertedToPlainText() {
+        val raw = "## DS Balance v1.1.0\r\n\r\n### 新增\r\n- **检测更新**：设置 → 关于\r\n- 查看 `README` 与 [发布页](https://example.com)\r\n"
+        val plain = io.github.haku64.dsbalance.ui.format.plainReleaseNotes(raw)
+        assertEquals(
+            "DS Balance v1.1.0\n\n新增\n- 检测更新：设置 → 关于\n- 查看 README 与 发布页",
+            plain,
+        )
+        assertTrue(!plain.contains("##") && !plain.contains("**") && !plain.contains("`"))
+    }
 }

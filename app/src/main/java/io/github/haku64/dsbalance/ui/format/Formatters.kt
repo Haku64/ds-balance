@@ -85,3 +85,16 @@ fun formatFileSize(bytes: Long): String = when {
     bytes >= 1024L -> String.format(Locale.US, "%.1f KB", bytes / 1024.0)
     else -> "$bytes B"
 }
+
+private val markdownHeading = Regex("^#{1,6}\\s*", RegexOption.MULTILINE)
+private val markdownLink = Regex("\\[([^]]+)]\\(([^)]+)\\)")
+
+/** 把 GitHub Release 的简单 Markdown 转成纯文本，避免弹窗里出现 ##、**、反引号等标记。 */
+fun plainReleaseNotes(raw: String): String = raw
+    .replace("\r\n", "\n")
+    .replace(markdownHeading, "")
+    .replace(markdownLink, "$1")
+    .replace("**", "")
+    .replace("__", "")
+    .replace("`", "")
+    .trim()

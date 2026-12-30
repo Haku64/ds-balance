@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.haku64.dsbalance.BuildConfig
 import io.github.haku64.dsbalance.ui.format.formatFileSize
+import io.github.haku64.dsbalance.ui.format.plainReleaseNotes
 
 @Composable
 fun UpdateDialog(
@@ -33,7 +35,11 @@ fun UpdateDialog(
                 onDismissRequest = onDismiss,
                 title = { Text("发现新版本 ${info.version}") },
                 text = {
-                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Column(
+                        modifier = Modifier
+                            .heightIn(max = 320.dp)
+                            .verticalScroll(rememberScrollState()),
+                    ) {
                         Text(
                             text = "当前版本 ${BuildConfig.VERSION_NAME} → 新版本 ${info.version}",
                             style = MaterialTheme.typography.bodyMedium,
@@ -50,7 +56,7 @@ fun UpdateDialog(
                         HorizontalDivider()
                         Spacer(Modifier.height(12.dp))
                         Text(
-                            text = info.notes.ifBlank { "包含问题修复与体验优化。" },
+                            text = plainReleaseNotes(info.notes).ifBlank { "包含问题修复与体验优化。" },
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     }
